@@ -275,7 +275,7 @@
 			<Attributes>
 				<ClrAttribute Name="global::System.ComponentModel.TypeConverter">
 					<Parameters>
-						<AttributeParameter Value="typeof(global::ORMSolutions.ORMArchitect.Framework.Design.EnumConverter&lt;RefModeDisplay, global::ORMSolutions.ORMArchitect.Core.ShapeModel.ORMDiagram&gt;)"/>
+						<AttributeParameter Value="typeof(global::ORMSolutions.ORMArchitect.Core.ShapeModel.Design.RefModeDisplayTypeConverter)"/>
 					</Parameters>
 				</ClrAttribute>
 			</Attributes>

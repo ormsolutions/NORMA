@@ -791,7 +791,7 @@ namespace ORMSolutions.ORMArchitect.Core.ShapeModel
 	/// DomainEnumeration: RefModeDisplay
 	/// Determines whether the reference mode property is displayed or hidden.
 	/// </summary>
-	[global::System.ComponentModel.TypeConverter(typeof(global::ORMSolutions.ORMArchitect.Framework.Design.EnumConverter<RefModeDisplay, global::ORMSolutions.ORMArchitect.Core.ShapeModel.ORMDiagram>))]
+	[global::System.ComponentModel.TypeConverter(typeof(global::ORMSolutions.ORMArchitect.Core.ShapeModel.Design.RefModeDisplayTypeConverter))]
 	[global::System.CLSCompliant(true)]
 	public enum RefModeDisplay
 	{

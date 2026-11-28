@@ -157,6 +157,7 @@
     <Compile Include="ObjectModel\GeneralRule.cs" />
     <Compile Include="ObjectModel\Design\FactTypeTypeDescriptor.cs" />
     <Compile Include="ObjectModel\Definition.cs" />
+    <Compile Include="ShapeModel\Design\RefModeDisplayTypeConverter.cs" />
     <Compile Include="ShapeModel\Design\DisplayOptionsTypeConverters.cs" />
     <Compile Include="ObjectModel\Design\RoleTypeDescriptor.cs" />
     <Compile Include="ObjectModel\Design\DataTypeTypeDescriptor.cs" />
