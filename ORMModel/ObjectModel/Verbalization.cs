@@ -8038,7 +8038,7 @@ namespace ORMSolutions.ORMArchitect.Core.ObjectModel
 								registeredRoot = rootUse.PrimaryRolePlayerVariable;
 							}
 
-							if (!variableAlreadyScoped && registeredRoot != null && registeredRoot.IsExternalVariable)
+							if (!variableAlreadyScoped && registeredRoot != null && registeredRoot.IsExternalVariable && (initialPathContext != null || !PathRootUnboundInPath(currentPathRoot)))
 							{
 								// External variables are introduced before phase-associated scoping.
 								// An external variable is always in scope.
@@ -8159,6 +8159,55 @@ namespace ORMSolutions.ORMArchitect.Core.ObjectModel
 				++myLatestUsePhase;
 			}
 		}
+
+		private Boolean PathRootUnboundInPath(RolePathObjectTypeRoot pathRoot, Boolean ignoreUnifier = false) {
+			Boolean unbound = RolePathNode.VisitPathNodes(
+				pathRoot.RolePath,
+				pathRoot,
+				false,
+				(RolePathNode currentPathNode, RolePathNode previousPathNode, bool unwinding) => {
+					PathedRole pathedRole = currentPathNode.PathedRole;
+					if (pathedRole != null)
+					{
+						Role role = pathedRole.Role;
+						if (previousPathNode.PathRoot == pathRoot && !(role.FactType is Subquery)) {
+							return false;
+						}
+					}
+					return true;
+				}
+			);
+
+			if (unbound && !ignoreUnifier)
+			{
+				PathObjectUnifier unifier = pathRoot.ObjectUnifier;
+				if (unifier != null)
+				{
+					foreach (PathedRole pathedRole in unifier.PathedRoleCollection)
+					{
+						if (!(pathedRole.Role.FactType is Subquery))
+						{
+							unbound = false;
+							break;
+						}
+					}
+
+					if (unbound)
+					{
+
+						foreach (RolePathObjectTypeRoot otherRoot in unifier.PathRootCollection) {
+							if (otherRoot != pathRoot && this.PathRootUnboundInPath(otherRoot, true))
+							{
+								unbound = false;
+								break;
+							}
+						}
+					}
+				}
+			}
+			return unbound;
+		}
+
 		private RolePathCache EnsureRolePathCache()
 		{
 			RolePathCache retVal = myRolePathCache;
