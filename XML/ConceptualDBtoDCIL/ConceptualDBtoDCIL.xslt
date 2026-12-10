@@ -476,7 +476,7 @@
 			<xsl:copy-of select="$dataTypeMapping/dcl:*"/>
 			<xsl:if test="not($useIdentity)">
 				<xsl:for-each select="$defaultValue">
-					<dil:defaultClause>
+					<ddl:defaultClause>
 						<xsl:choose>
 							<xsl:when test="@boolean">
 								<ddt:booleanLiteral value="TRUE">
@@ -505,7 +505,7 @@
 								</xsl:element>
 							</xsl:otherwise>
 						</xsl:choose>
-					</dil:defaultClause>
+					</ddl:defaultClause>
 				</xsl:for-each>
 			</xsl:if>
 		</dcl:column>
@@ -1229,9 +1229,9 @@
 									</xsl:when>
 									<!-- Value types do not support IgnoreContext (there is nothing to ignore) -->
 									<xsl:otherwise>
-										<xsl:variable name="typeDefaultValue" select="string($role/orm:DefaultValue)"/>
+										<xsl:variable name="typeDefaultValue" select="string(orm:DefaultValue)"/>
 										<xsl:if test="$typeDefaultValue">
-											<loc:defaultValue value="{$defaultValue}" invariantValue="{$role/orm:InvariantDefaultValue}"/>
+											<loc:defaultValue value="{$defaultValue}" invariantValue="{orm:InvariantDefaultValue}"/>
 										</xsl:if>
 									</xsl:otherwise>
 								</xsl:choose>
